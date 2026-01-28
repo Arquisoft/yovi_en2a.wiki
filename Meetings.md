@@ -6,11 +6,11 @@
 Class L-15 during class hour
 
 ## Participants:
-Jaime Alonso Fernández
-Pelayo Pérez Cueto
-Ana Calleja Ramón
-David García Weiss
-Matías Valle Trapiella
+- Jaime Alonso Fernández
+- Pelayo Pérez Cueto
+- Ana Calleja Ramón
+- David García Weiss
+- Matías Valle Trapiella
 
 ## Register:
 ### Tasks Done:
