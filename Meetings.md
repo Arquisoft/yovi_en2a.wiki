@@ -21,3 +21,34 @@ We have yet to decide, though discussed for a bit, whether if to segregate devel
 By the moment we have agreed to use firebase as our DDBB.
 
 
+# Meeting 2 [03/02/2025]
+## Duration:
+30min
+
+## Location:
+Class L-15 during class hour
+
+## Participants:
+- Jaime Alonso Fernández
+- Pelayo Pérez Cueto
+- Ana Calleja Ramón
+- David García Weiss
+- Matías Valle Trapiella
+
+## Register:
+### Tasks Done:
+Deployment of a prototype of the documentation. 
+### Actions To Do:
+- Develop the front-end
+* Login 
+* Tutorial of the game
+* Game mode selection
+* Display
+> * Game display
+> * Leaderboard/End of game
+> * Timer
+
+- Start the deployment via Vercel
+- Initit progress on the bot IA (normal difficulty, not random)
+### Agreements:
+
