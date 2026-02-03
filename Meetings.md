@@ -41,11 +41,11 @@ Deployment of a prototype of the documentation.
 ### Actions To Do:
 - Develop the front-end
 * Login 
-* Tutorial of the game
 * Game mode selection
 * Display
 > * Game display
 > * Leaderboard/End of game
+> * Tutorial of the game
 > * Timer
 
 - Start the deployment via Vercel
