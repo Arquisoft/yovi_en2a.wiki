@@ -52,3 +52,35 @@ Deployment of a prototype of the documentation.
 - Initit progress on the bot IA (normal difficulty, not random)
 ### Agreements:
 
+# Meeting 3 [10/02/2025]
+## Duration:
+30min
+
+## Location:
+Class L-15 during class hour
+
+## Participants:
+- Jaime Alonso Fernández
+- Pelayo Pérez Cueto
+- Ana Calleja Ramón
+- David García Weiss
+- Matías Valle Trapiella
+
+## Register:
+### Tasks Done:
+First deployement of the application in Azure.
+Assignation of the documentation.
+### Actions To Do:
+- Do the first version of the documentation
+- Develop the front-end
+* Finish Login 
+* Game mode selection
+* Display
+> * Game display
+> * Leaderboard/End of game
+> * Tutorial of the game
+> * Timer
+
+- Start the deployment via Vercel
+- Initit progress on the bot IA (normal difficulty, not random)
+### Agreements:
