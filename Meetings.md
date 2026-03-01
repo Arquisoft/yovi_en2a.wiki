@@ -112,3 +112,30 @@ First Sprint revision -> Documentation v_0.1 and First Deployment of the app on 
 
 ### Agreements:
 To structure the application, we will use a hexagonal architecture. We'll host the frontend and game engine on Azure and use Firebase for the database, using the 'Ports and Adapters' pattern to bridge the two cloud platforms. Also we considered to use kubernetes in a more advanced project phase in order to orchestrate our microservices, manage container lifecycles, and seamlessly handle the communication between our Azure-hosted logic and the Firebase data layer.
+
+# Meeting 5 [24/02/2025]
+## Duration:
+30 min
+
+## Location:
+Class L-15 during class hour
+
+## Participants:
+- Jaime Alonso Fernández
+- Pelayo Pérez Cueto
+- Ana Calleja Ramón
+- Matías Valle Trapiella
+
+## Register:
+### Tasks Done:
+Groupal revision of the Login Window and discussion and agreement in the global project architecture.
+### Actions To Do:
+- Create the FireBase database
+- Connect the database with the game
+- Connect the game + database with the frontened
+- Create a new bot strategy
+- Implement level of difficulty for the bots
+- Fullfill 70 % of the mandatory requirements for the next sprint
+
+### Agreements:
+We have finally agreed to stay with express rather thsn using springboot and we will be using bootstraps for the visual components.
