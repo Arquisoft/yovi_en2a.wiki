@@ -9,7 +9,8 @@ The purpose of this microservice is to connect the different components of the a
 
 ## Structures
 
-Match strucuture mimetizing the firestore database entries
+Match strucuture mimetizing the firestore database entries. We had to make public the YEN notation from `gamey`(The Game Engine) so that we could use it here.
+
 ```rust
 `data.rs`
 
@@ -17,7 +18,8 @@ Match strucuture mimetizing the firestore database entries
 pub struct Match{
     pub player1id: String,
     pub player2id: String,
-    pub result: String
+    pub result: String,
+    pub board_status:YEN
 }
 impl DBData for Match {}
 ```
