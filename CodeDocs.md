@@ -1,0 +1,1 @@
+· GameManager Microservice: (Game Manager Microservice){https://github.com/Arquisoft/yovi_en2a/wiki/gg}
