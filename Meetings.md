@@ -141,7 +141,7 @@ Groupal revision of the Login Window and discussion and agreement in the global 
 ### Agreements:
 We have finally agreed to stay with express rather thsn using springboot and we will be using bootstraps for the visual components.
 
-# Meeting 6 [3/03/2026]
+# Meeting 6 [03/03/2026]
 ## Duration:
 30 min
 
