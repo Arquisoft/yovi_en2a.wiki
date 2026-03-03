@@ -1,4 +1,4 @@
-# Meeting 1 [27/01/2025]
+# Meeting 1 [27/01/2026]
 ## Duration:
 15min
 
@@ -21,7 +21,7 @@ We have yet to decide, though discussed for a bit, whether if to segregate devel
 By the moment we have agreed to use firebase as our DDBB.
 
 
-# Meeting 2 [03/02/2025]
+# Meeting 2 [03/02/2026]
 ## Duration:
 30min
 
@@ -52,7 +52,7 @@ Deployment of a prototype of the documentation.
 - Initit progress on the bot IA (normal difficulty, not random)
 ### Agreements:
 
-# Meeting 3 [10/02/2025]
+# Meeting 3 [10/02/2026]
 ## Duration:
 30min
 
@@ -85,7 +85,7 @@ Assignation of the documentation.
 - Initit progress on the bot IA (normal difficulty, not random)
 ### Agreements:
 
-# Meeting 4 [17/02/2025]
+# Meeting 4 [17/02/2026]
 ## Duration:
 1 hour
 
@@ -113,7 +113,8 @@ First Sprint revision -> Documentation v_0.1 and First Deployment of the app on 
 ### Agreements:
 To structure the application, we will use a hexagonal architecture. We'll host the frontend and game engine on Azure and use Firebase for the database, using the 'Ports and Adapters' pattern to bridge the two cloud platforms. Also we considered to use kubernetes in a more advanced project phase in order to orchestrate our microservices, manage container lifecycles, and seamlessly handle the communication between our Azure-hosted logic and the Firebase data layer.
 
-# Meeting 5 [24/02/2025]
+# Meeting 5 [24/02/2026]
+| **Special note:** Colleague David García Weiss had abandoned the assignment and as so, the group.
 ## Duration:
 30 min
 
@@ -139,3 +140,28 @@ Groupal revision of the Login Window and discussion and agreement in the global 
 
 ### Agreements:
 We have finally agreed to stay with express rather thsn using springboot and we will be using bootstraps for the visual components.
+
+# Meeting 6 [3/03/2026]
+## Duration:
+30 min
+
+## Location:
+Class L-15 during class hour
+
+## Participants:
+- Jaime Alonso Fernández
+- Pelayo Pérez Cueto
+- Ana Calleja Ramón
+- Matías Valle Trapiella
+
+## Register:
+### Tasks Done:
+Revision of the progress of the login window and the game interface as well as discussion of the progress of the gameManager microservice
+### Actions To Do:
+- Connect the game + backend with the frontend
+- Continue to create a new bot strategy
+- Implement level of difficulty for the bots
+- Fullfill 70 % of the mandatory requirements for the next sprint
+
+### Agreements:
+To use Redis to cache the ongoing matches for quick and easy access.
