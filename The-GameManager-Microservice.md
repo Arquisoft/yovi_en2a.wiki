@@ -173,3 +173,159 @@ Unlike older libraries (like OpenSSL) that support insecure protocols, Ring only
 
 4. Cross-Platform Stability
 Since we will deploy our app on Linux (Docker) but code in Windows, Ring compiles and runs predictably across both of them without needing complex external C libraries installed on the host system.
+
+# `server.rs`: HTTP Server & Route Handlers
+
+In `server.rs` we define the Axum HTTP server, all route handlers, and the shared application state. It acts as the central orchestrator, connecting the frontend, Redis, the game engine (`gamey`), and Firebase.
+
+---
+
+## Application State — `AppState`
+
+All route handlers share a common state wrapped in an `Arc` (Atomic Reference Counter) for safe concurrent access:
+```rust
+`server.rs`
+
+#[derive(Clone)]
+pub struct AppState {
+    pub redis_pool: redis_client::RedisPool,
+    pub gamey_url: String,
+}
+```
+
+The `Arc<AppState>` is built at startup from environment variables and passed into the Axum router:
+```rust
+`server.rs`
+
+let state = Arc::new(AppState {
+    redis_pool: pool,
+    gamey_url,
+});
+```
+
+---
+
+## Server Startup — `run()`
+
+The `run()` function bootstraps the entire service. It reads Redis and game engine configuration from environment variables, builds the shared state, registers all routes, and starts listening on port `5000`:
+```rust
+`server.rs`
+
+let redis_url = format!("redis://{}:{}/", redis_host, redis_port);
+let pool = redis_client::create_pool(&redis_url).await;
+```
+
+If environment variables `REDIS_HOST`, `REDIS_PORT`, or `GAMEY` are not set, they fall back to `127.0.0.1`, `6379`, and `localhost` respectively.
+
+---
+
+## Route Overview
+
+| Method | Path | Handler | Description |
+|---|---|---|---|
+| `POST` | `/new` | `create_match` | Creates a new game in Redis |
+| `POST` | `/executeMove` | `execute_move` | Validates and applies a player move |
+| `POST` | `/reqBotMove` | `request_bot_move` | Requests a move from the bot engine |
+| `POST` | `/localRankings` | `get_local_rankings` | Fetches a user's match history from Firebase |
+| `GET` | `/bestTimes` | `get_best_times` | Fetches the global time rankings from Firebase |
+| `POST` | `/updateScore` | `update_user_score` | Updates a player's score in Firebase |
+| `POST` | `/saveMatch` | `save_match` | Persists a finished match to Firebase |
+| `GET` | `/debug/redis` | `dump_redis` | Debug endpoint dumping all Redis keys |
+
+---
+
+## Route Handlers
+
+### `POST /new` — `create_match`
+
+Generates a new UUID for the match, then delegates to `redis_client::create_match` to initialize the board state and player list in Redis:
+```rust
+`server.rs`
+
+let new_id = Uuid::new_v4().to_string();
+let _ = redis_client::create_match(&state.redis_pool, &new_id, &payload.size, &payload.player1, &payload.player2).await;
+Json(NewMatchResponse { match_id: new_id })
+```
+
+---
+
+### `POST /executeMove` — `execute_move`
+
+This is the core game loop handler. It follows a strict sequence:
+
+1. **Fetch** the current game state JSON from Redis.
+2. **Forward** the state and move coordinates to the `gamey` engine at `POST /engine/move`.
+3. **Validate** the engine response — if the move is illegal, a `400 Bad Request` is returned immediately.
+4. **Persist** the updated state back to Redis.
+5. **Respond** to the frontend with `game_over` status.
+```rust
+`server.rs`
+
+let engine_payload = serde_json::json!({
+    "state": current_yen,
+    "x": payload.coord_x,
+    "y": payload.coord_y,
+    "z": payload.coord_z
+});
+```
+
+---
+
+### `POST /reqBotMove` — `request_bot_move`
+
+Requests the bot engine to compute and apply a move. Before reading from Redis, it waits for any active distributed lock on the match to be released (up to 20 retries × 50ms), ensuring it never reads a state mid-write:
+```rust
+`server.rs`
+
+for _ in 0..20 {
+    let exists: bool = redis::cmd("EXISTS")
+        .arg(&lock_key)
+        .query_async(&mut *conn)
+        .await
+        .unwrap_or(false);
+
+    if !exists { break; }
+    tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+}
+```
+
+The bot ID is retrieved from Redis via `get_match_players`, then the current state is forwarded to `gamey` at `POST /v1/ybot/play/{bot_id}`. The resulting state is saved back to Redis.
+
+---
+
+### `POST /saveMatch` — `save_match`
+
+Finalizes a completed match by reading the last board state from Redis, constructing a `Match` struct, and persisting it permanently to Firebase:
+```rust
+`server.rs`
+
+let match_data = Match {
+    player1id: payload.player1id,
+    player2id: payload.player2id,
+    result: payload.result,
+    board_status,
+    time: payload.time,
+};
+
+crate::firebase::insert_match_by_id(&payload.match_id, match_data).await?;
+```
+
+---
+
+### `POST /localRankings` — `get_local_rankings`
+
+Fetches all stored matches for a given user from Firebase. Errors are caught explicitly and logged to Docker's stderr, returning an empty list to the frontend rather than crashing:
+```rust
+`server.rs`
+
+Err(error) => {
+    eprintln!("Error reading firestore (User: {}): {:?}", payload.user_id, error);
+    vec![]
+}
+```
+
+---
+
+### `GET /debug/redis` — `dump_redis`
+
+A development utility endpoint that scans all keys in Redis and returns their values as a JSON object. It should be disabled or protected in production environments.
