@@ -165,3 +165,32 @@ Revision of the progress of the login window and the game interface as well as d
 
 ### Agreements:
 To use Redis to cache the ongoing matches for quick and easy access.
+
+# Meeting 8 [17/03/2026]
+## Duration:
+30 min
+
+## Location:
+Class L-15 during class hour
+
+## Participants:
+- Jaime Alonso Fernández
+- Pelayo Pérez Cueto
+- Ana Calleja Ramón
+- Matías Valle Trapiella
+
+## Register:
+### Tasks Done:
+Relaunch azure deployment due to issue with cloud service.
+
+### Actions To Do:
+- Fix Deployment
+- Update Documentation
+- Apply e2e
+- Branch cleanup
+- Frontend adaptability
+- new Gamemode 
+- Multiplayer
+
+### Agreements:
+To finish doc updating and deployment fix for the next week. Also start checking Frontend adaptability.
