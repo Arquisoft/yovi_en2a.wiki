@@ -1,196 +1,287 @@
+# Project Meeting Minutes
+
 # Meeting 1 [27/01/2026]
 ## Duration:
-15min
-
+15 min
 ## Location:
-Class L-15 during class hour
-
+Class L-15 during class hours
 ## Participants:
 - Jaime Alonso Fernández
 - Pelayo Pérez Cueto
 - Ana Calleja Ramón
 - David García Weiss
 - Matías Valle Trapiella
-
 ## Register:
 ### Tasks Done:
-We started investigating the different approaches toward the development of the system and how to approach as well as discussing different alternatives for DDBB.
+Investigated different approaches toward the development of the system and discussed various alternatives for the database (DDBB).
 ### Actions To Do:
-We have yet to decide, though discussed for a bit, whether if to segregate development into frontend and backend with assigned developers towards each front or to have everyone doing a bit of everything.
+Decide whether to segregate development into frontend and backend with assigned developers for each, or to have everyone working across the full stack.
 ### Agreements:
-By the moment we have agreed to use firebase as our DDBB.
+Agreed to use **Firebase** as our database.
 
+---
 
 # Meeting 2 [03/02/2026]
 ## Duration:
-30min
-
+30 min
 ## Location:
-Class L-15 during class hour
-
+Class L-15 during class hours
 ## Participants:
 - Jaime Alonso Fernández
 - Pelayo Pérez Cueto
 - Ana Calleja Ramón
 - David García Weiss
 - Matías Valle Trapiella
-
 ## Register:
 ### Tasks Done:
-Deployment of a prototype of the documentation. 
+Deployment of a documentation prototype.
 ### Actions To Do:
-- Develop the front-end
-* Login 
-* Game mode selection
-* Display
-> * Game display
-> * Leaderboard/End of game
-> * Tutorial of the game
-> * Timer
+* **Develop the frontend:**
+    * Login
+    * Game mode selection
+    * Game display
+    * Leaderboard / End of game
+    * Tutorial and Timer
+* Start deployment via Vercel.
+* Initiate progress on the AI bot (normal difficulty, non-random).
 
-- Start the deployment via Vercel
-- Initit progress on the bot IA (normal difficulty, not random)
-### Agreements:
+---
 
 # Meeting 3 [10/02/2026]
 ## Duration:
-30min
-
+30 min
 ## Location:
-Class L-15 during class hour
-
+Class L-15 during class hours
 ## Participants:
 - Jaime Alonso Fernández
 - Pelayo Pérez Cueto
 - Ana Calleja Ramón
 - David García Weiss
 - Matías Valle Trapiella
-
 ## Register:
 ### Tasks Done:
-First deployement of the application in Azure.
-Assignation of the documentation.
+* First deployment of the application on Azure.
+* Assignment of documentation tasks.
 ### Actions To Do:
-- Do the first version of the documentation
-- Develop the front-end
-* Finish Login 
-* Game mode selection
-* Display
-> * Game display
-> * Leaderboard/End of game
-> * Tutorial of the game
-> * Timer
+* Create the first version of the documentation.
+* **Continue frontend development:** Finish Login, Game mode selection, and UI displays.
+* Start deployment via Vercel.
+* Continue progress on the AI bot.
 
-- Start the deployment via Vercel
-- Initit progress on the bot IA (normal difficulty, not random)
-### Agreements:
+---
 
 # Meeting 4 [17/02/2026]
 ## Duration:
 1 hour
-
 ## Location:
-Class L-15 during class hour
-
+Class L-15 during class hours
 ## Participants:
 - Jaime Alonso Fernández
 - Pelayo Pérez Cueto
 - Ana Calleja Ramón
 - David García Weiss
 - Matías Valle Trapiella
-
 ## Register:
 ### Tasks Done:
-First Sprint revision -> Documentation v_0.1 and First Deployment of the app on Azure.
+First Sprint revision: Documentation v_0.1 and first deployment on Azure.
 ### Actions To Do:
-- Create the FireBase database
-- Connect the database with the game
-- Connect the game + database with the frontened
-- Create a new bot strategy
-- Implement level of difficulty for the bots
-- Fullfill 70 % of the mandatory requirements for the next sprint
-
+* Create the Firebase database.
+* Connect the database with the game logic.
+* Connect the game and database with the frontend.
+* Create a new bot strategy and implement difficulty levels.
+* Fulfill 70% of the mandatory requirements for the next sprint.
 ### Agreements:
-To structure the application, we will use a hexagonal architecture. We'll host the frontend and game engine on Azure and use Firebase for the database, using the 'Ports and Adapters' pattern to bridge the two cloud platforms. Also we considered to use kubernetes in a more advanced project phase in order to orchestrate our microservices, manage container lifecycles, and seamlessly handle the communication between our Azure-hosted logic and the Firebase data layer.
+Adopt a **Hexagonal Architecture** (Ports and Adapters) to bridge Azure (frontend/engine) and Firebase. Consider using **Kubernetes** in later phases for microservice orchestration and container management.
+
+---
 
 # Meeting 5 [24/02/2026]
-| **Special note:** Colleague David García Weiss had abandoned the assignment and as so, the group.
+> **Special note:** David García Weiss has left the group and the assignment.
+
 ## Duration:
 30 min
-
 ## Location:
-Class L-15 during class hour
-
+Class L-15 during class hours
 ## Participants:
 - Jaime Alonso Fernández
 - Pelayo Pérez Cueto
 - Ana Calleja Ramón
 - Matías Valle Trapiella
-
 ## Register:
 ### Tasks Done:
-Groupal revision of the Login Window and discussion and agreement in the global project architecture.
+Group revision of the Login window; discussion and agreement on the global project architecture.
 ### Actions To Do:
-- Create the FireBase database
-- Connect the database with the game
-- Connect the game + database with the frontened
-- Create a new bot strategy
-- Implement level of difficulty for the bots
-- Fullfill 70 % of the mandatory requirements for the next sprint
-
+* Create the Firebase database.
+* Connect the database with the game and frontend.
+* Develop new bot strategies and difficulty levels.
+* Reach 70% of mandatory requirements for the next sprint.
 ### Agreements:
-We have finally agreed to stay with express rather thsn using springboot and we will be using bootstraps for the visual components.
+Agreed to use **Express** instead of Spring Boot and **Bootstrap** for visual components.
+
+---
 
 # Meeting 6 [03/03/2026]
 ## Duration:
 30 min
-
 ## Location:
-Class L-15 during class hour
-
+Class L-15 during class hours
 ## Participants:
 - Jaime Alonso Fernández
 - Pelayo Pérez Cueto
 - Ana Calleja Ramón
 - Matías Valle Trapiella
-
 ## Register:
 ### Tasks Done:
-Revision of the progress of the login window and the game interface as well as discussion of the progress of the gameManager microservice
+Revision of the Login window and game interface; discussion on the progress of the `gameManager` microservice.
 ### Actions To Do:
-- Connect the game + backend with the frontend
-- Continue to create a new bot strategy
-- Implement level of difficulty for the bots
-- Fullfill 70 % of the mandatory requirements for the next sprint
-
+* Complete the connection between the backend, frontend, and game logic.
+* Continue developing bot strategies and difficulty levels.
 ### Agreements:
-To use Redis to cache the ongoing matches for quick and easy access.
+Use **Redis** to cache ongoing matches for quick access.
 
-# Meeting 8 [17/03/2026]
+---
+
+# Meeting 7 [07/03/2026]
+## Duration:
+5 hours
+## Location:
+Discord (Remote)
+## Participants:
+- Jaime Alonso Fernández
+- Pelayo Pérez Cueto
+- Ana Calleja Ramón
+- Matías Valle Trapiella
+## Register:
+### Tasks Done:
+Integration of Redis for game state caching, implementation of the authentication mechanism, and establishing the correct match flow.
+
+---
+
+# Meeting 8 [08/03/2026]
+## Duration:
+5 hours
+## Location:
+Discord (Remote)
+## Participants:
+- Jaime Alonso Fernández
+- Pelayo Pérez Cueto
+- Ana Calleja Ramón
+- Matías Valle Trapiella
+## Register:
+### Tasks Done:
+Fixed bugs related to Redis and bot communication; resolved Firebase credential issues and connected the frontend with the backend.
+
+---
+
+# Meeting 9 [09/03/2026]
+## Duration:
+5 hours 30 min
+## Location:
+Discord (Remote)
+## Participants:
+- Jaime Alonso Fernández
+- Pelayo Pérez Cueto
+- Matías Valle Trapiella
+## Register:
+### Tasks Done:
+Second Sprint deployment. Addressed technical debt from disabled E2E tests, fixed webapp module test errors, and resolved `workflow.yml` configuration issues regarding environment variables in the VM.
+
+---
+
+# Meeting 10 [10/03/2026]
 ## Duration:
 30 min
-
 ## Location:
-Class L-15 during class hour
-
+Class L-15 during class hours
 ## Participants:
 - Jaime Alonso Fernández
 - Pelayo Pérez Cueto
 - Ana Calleja Ramón
 - Matías Valle Trapiella
-
 ## Register:
 ### Tasks Done:
-Relaunch azure deployment due to issue with cloud service.
-
+Second Sprint revision: Second Azure deployment and initial implementation of the game and authentication systems.
 ### Actions To Do:
-- Fix Deployment
-- Update Documentation
-- Apply e2e
-- Branch cleanup
-- Frontend adaptability
-- new Gamemode 
-- Multiplayer
-
+* Finish full integration (Game + Backend + Frontend).
+* Improve database structure and queries.
+* Continue progress toward sprint requirements.
 ### Agreements:
-To finish doc updating and deployment fix for the next week. Also start checking Frontend adaptability.
+Prioritize **full system integration** before adding new features.
+
+---
+
+# Meeting 11 [17/03/2026]
+## Duration:
+30 min
+## Location:
+Class L-15 during class hours
+## Participants:
+- Jaime Alonso Fernández
+- Pelayo Pérez Cueto
+- Ana Calleja Ramón
+- Matías Valle Trapiella
+## Register:
+### Tasks Done:
+Relaunched Azure deployment due to cloud service issues.
+### Actions To Do:
+* Fix deployment and update documentation.
+* Apply E2E tests and perform branch cleanup.
+* Work on frontend adaptability, new game modes, and multiplayer.
+### Agreements:
+Complete documentation updates and deployment fixes by next week; begin frontend adaptability checks.
+
+---
+
+# Meeting 12 [24/03/2026]
+## Duration:
+30 min
+## Location:
+Class L-15 during class hours
+## Participants:
+- Jaime Alonso Fernández
+- Pelayo Pérez Cueto
+- Ana Calleja Ramón
+- Matías Valle Trapiella
+## Register:
+### Tasks Done:
+Applied fixes to Azure deployment; progress on frontend responsiveness and agreement on implementing multiplayer via Kubernetes.
+### Actions To Do:
+* Finalize deployment stability.
+* Advance multiplayer logic and bot AI behavior.
+### Agreements:
+Ensure a stable version is ready for the next review. Finish the first game mode, statistics panel, and Documentation v_2.
+
+---
+
+# Meeting 13 [06/04/2026]
+## Duration:
+1 hour 15 min
+## Location:
+Discord (Remote)
+## Participants:
+- Pelayo Pérez Cueto
+- Matías Valle Trapiella
+## Register:
+### Tasks Done:
+Deployment of the project for the 3rd Sprint revision.
+
+---
+
+# Meeting 14 [07/04/2026]
+## Duration:
+1 hour
+## Location:
+Class L-15 during class hours
+## Participants:
+- Jaime Alonso Fernández
+- Pelayo Pérez Cueto
+- Ana Calleja Ramón
+- Matías Valle Trapiella
+## Register:
+### Tasks Done:
+3rd Sprint revision: Improved deployment stability, bot AI, frontend adaptability, and statistics. Added the "Replay" feature.
+### Actions To Do:
+* Refine multiplayer functionality and optimize bot AI.
+* Fix remaining bugs and refine UI/UX details.
+### Agreements:
+Focus on implementing **multiplayer using Kubernetes**.
