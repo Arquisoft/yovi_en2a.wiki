@@ -284,4 +284,93 @@ Class L-15 during class hours
 * Refine multiplayer functionality and optimize bot AI.
 * Fix remaining bugs and refine UI/UX details.
 ### Agreements:
-Focus on implementing **multiplayer using Kubernetes**.
+Consider on implementing **multiplayer using Kubernetes**.
+
+# Meeting 15 [14/04/2026]
+## Duration:
+1 hour
+## Location:
+Class L-15 during class hours
+## Participants:
+- Jaime Alonso Fernández
+- Pelayo Pérez Cueto
+- Ana Calleja Ramón
+- Matías Valle Trapiella
+## Register:
+### Actions To Do:
+* Implement sound for the game
+* Finish online mode
+* Add new gamemodes
+
+# Meeting 16 [21/04/2026]
+## Duration:
+1 hour
+## Location:
+Class L-15 during class hours
+## Participants:
+- Jaime Alonso Fernández
+- Ana Calleja Ramón
+- Matías Valle Trapiella
+## Register:
+### Tasks Done:
+### Actions To Do:
+* Add internationalization
+* Create a presentation 
+* Finish documentation
+* Add online
+* Add play method common to everyone for bot competition
+### Agreements:
+Focus on adding the new play method, coverance and finish documentation
+
+# Meeting 17 [25/04/2026]
+## Duration:
+4 hours
+## Location:
+Discord private call
+## Participants:
+- Jaime Alonso Fernández
+- Pelayo Pérez Cueto
+- Matías Valle Trapiella
+## Register:
+### Tasks Done:
+* Merge of online mode
+### Actions To Do:
+* Merge play method
+* Merge new gamemodes
+* Merge completion of load tests
+* Final deployment
+
+# Meeting 18 [26/04/2026]
+## Duration:
+7:30 hours
+## Location:
+Discord private call
+## Participants:
+- Jaime Alonso Fernández
+- Pelayo Pérez Cueto
+- Matías Valle Trapiella
+## Register:
+### Tasks Done:
+* Merge play method
+* Merge new gamemodes
+* Merge completion of load tests
+* Solve coverance problems
+* Final deployment
+### Actions to do
+Presentation
+Final review
+
+# Meeting 19 [27/04/2026]
+## Duration:
+3 hours
+## Location:
+Discord private call
+## Participants:
+- Jaime Alonso Fernández
+- Pelayo Pérez Cueto
+- Ana Calleja Ramón
+- Matías Valle Trapiella
+## Register:
+### Tasks Done:
+* Presentation
+* Final review
